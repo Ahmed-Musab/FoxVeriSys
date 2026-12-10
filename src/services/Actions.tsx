@@ -104,7 +104,7 @@ export const getActivePurposes = async () => {
   try {
     const response = await axiosInstance.get(`/api/services/app/UserVerifications/GetActivePurposes`);
     console.log('getActivePurposes', response?.data);
-    return response?.data;
+    return response;
   } catch (error: any) {
     const fallbackMessage = error?.response?.data?.result?.responseData?.responseStatus?.message
     if (fallbackMessage) {
@@ -119,7 +119,7 @@ export const getActivePurposes = async () => {
 export const getActiveIdentityTypes = async () => {
   try {
     const response = await axiosInstance.get(`/api/services/app/UserVerifications/GetActiveIdentityTypes`);
-    return response?.data;
+    return response;
   } catch (error: any) {
     const fallbackMessage = error?.response?.data?.result?.responseData?.responseStatus?.message
     if (fallbackMessage) {

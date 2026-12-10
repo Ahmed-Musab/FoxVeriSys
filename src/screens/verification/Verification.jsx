@@ -11,6 +11,7 @@ import {
     TextInput,
     TouchableOpacity,
     View,
+    Alert
 } from 'react-native';
 import { Icon } from '@rneui/themed';
 import BiominiSlim2 from 'react-native-biomini-slim-2';
@@ -105,6 +106,10 @@ const Verification = ({ navigation }) => {
         queryKey: ['purposes'],
         queryFn: getActivePurposes,
     });
+
+useEffect(() => {
+        Alert.alert(identityTypes)
+    }, []);
 
     const extractList = (raw) => {
         if (Array.isArray(raw)) return raw;

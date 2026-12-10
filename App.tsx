@@ -4,7 +4,7 @@ import BootSplash from 'react-native-bootsplash';
 import MainStack from './src/navigations/MainStack';
 import { getTokenSecure, TOKEN_KEY } from './src/utils/Constants';
 import Config from 'react-native-config';
-import { navigate, resetAndNavigate } from './src/navigations/NavigationService';
+import { resetAndNavigate } from './src/navigations/NavigationService';
 import { changeBaseUrl, setAxiosToken } from './src/services/Axios';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { RootSiblingParent } from 'react-native-root-siblings';
@@ -28,19 +28,13 @@ const App = () => {
       }, 2000)
       checkDeviceSecurity()
       await changeBaseUrl();
-      token && await getTransacId({
+      // Make an authenticated call to check the saved token is still accepted.
+      const sessionValid = token && await getTransacId({
         lastVerifyCheck: false,
         citizenNumber: '',
       });
-      !token ? navigate("login") : resetAndNavigate("verification")
+      resetAndNavigate(sessionValid ? "verification" : "login")
     })();
-  }, [])
-
-  useLayoutEffect(() => {
-    setTimeout(async () => {
-         await BootSplash.hide({ fade: true });
-       }, 2000)
-    navigate("verification")
   }, [])
   return (
     <QueryClientProvider client={queryClient}>

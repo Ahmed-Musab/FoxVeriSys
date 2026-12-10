@@ -1,5 +1,5 @@
 import axios, { AxiosError, AxiosResponse } from 'axios';
-import { getData, getTokenSecure, WEBURL } from '../utils/Constants';
+import { WEBURL } from '../utils/Constants';
 import Config from 'react-native-config';
 // import { logApiResponse } from '../utils/apiLogger';
 
@@ -12,20 +12,10 @@ export const axiosInstance = axios.create({
 });
 
 
+// The URL settings button on the login screen is disabled, so a 'weburl' saved
+// by an older build must not override WEBURL: the user has no way to change it.
 export const changeBaseUrl = async () => {
-  try {
-    const storedBaseUrl = await getData('weburl'); 
-    const baseUrl = typeof storedBaseUrl === 'string' ? storedBaseUrl.trim() : '';
-    const normalizedBaseUrl = baseUrl
-      .replace(/\/swagger\/index\.html\/?$/i, '')
-      .replace(/\/+$/, '');
-    const isLegacyDefaultUrl = /^http:\/\/foxit\.cloudex\.pk:8041$/i.test(normalizedBaseUrl);
-    axiosInstance.defaults.baseURL = isLegacyDefaultUrl || !normalizedBaseUrl
-      ? WEBURL
-      : normalizedBaseUrl;
-  } catch (error) {
-    console.error('Error initializing Axios instance:', error);
-  }
+  axiosInstance.defaults.baseURL = WEBURL;
 };
 
 export const setAxiosToken = (token:string) => {
